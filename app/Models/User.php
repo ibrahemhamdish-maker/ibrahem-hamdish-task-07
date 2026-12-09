@@ -13,7 +13,7 @@ class User extends Authenticatable implements JWTSubject
     use HasFactory;
     use HasRoles;
     use Notifiable;
-
+protected $guard_name = 'web';
     protected $fillable = [
         'name',
         'email',
