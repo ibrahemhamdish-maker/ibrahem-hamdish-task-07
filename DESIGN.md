@@ -68,7 +68,8 @@ Format checks (types, required fields, dates) live in Form Request classes. Busi
 
 ## 14. Discoveries made while coding that were not in the analysis
 
-- A booking made by a patient stays `pending`, so it could never be marked absent and would bypass the two-absence restriction. `markAbsent` now accepts `pending` and `confirmed`.
+- A booking made by a patient stays `pending`. If only confirmed appointments could be marked absent, an unconfirmed booking would bypass the two-absence restriction, so `markAbsent` accepts both `pending` and `confirmed`.
+- Spatie roles and permissions are stored under the `web` guard, while the `auth:api` middleware switches the default guard to `api` for the request. The `User` model therefore pins `$guard_name = 'web'` so permission and role lookups behave the same under the JWT guard.
 - The availability endpoint could return overlapping candidate slots when the slot length differed from the consultation length, so schedule `slot_minutes` must equal the doctor's `consultation_minutes`.
 - A restriction can expire without anyone clearing it, so it is cleared automatically on the next booking attempt.
 - Deleting a doctor with history would destroy medical records, so doctors are deactivated instead.

@@ -190,7 +190,7 @@ Appointment statuses are `pending`, `confirmed`, `arrived`, `completed`, `cancel
 Run the feature tests with:
 
 ```bash
-php artisan test
+vendor/bin/phpunit
 ```
 
 Import [`Postman_Collection.json`](Postman_Collection.json) into Postman. Login requests populate the JWT collection variables. Before running the collection, start the API, migrate and seed the database, confirm the `baseUrl` variable, and use future appointment dates that match the seeded doctors’ schedules. Run the authentication requests first, then patients, doctors and specialties, appointments, medical records, roles and permissions, and finally logout.
