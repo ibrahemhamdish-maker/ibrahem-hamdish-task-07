@@ -44,7 +44,7 @@ class AppointmentBookingTest extends TestCase
         $this->withHeader('Authorization', 'Bearer '.$token)
             ->getJson('/api/v1/me')
             ->assertOk()
-            ->assertJsonPath('data.user.email', 'patient@example.test');
+            ->assertJsonPath('data.email', 'patient@example.test');
 
         $this->withHeader('Authorization', 'Bearer '.$token)
             ->postJson('/api/v1/logout')
