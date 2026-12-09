@@ -1,0 +1,52 @@
+{
+    "name": "clinic/task-07-dental-clinic-api",
+    "type": "project",
+    "description": "RESTful dental clinic management API with role-based authorization and appointment scheduling.",
+    "keywords": [
+        "laravel",
+        "clinic",
+        "rest-api"
+    ],
+    "license": "MIT",
+    "require": {
+        "ext-sodium": "*",
+        "laravel/framework": "^12.0",
+        "php": "^8.2",
+        "php-open-source-saver/jwt-auth": "2.8.3",
+        "spatie/laravel-permission": "^6.0"
+    },
+    "require-dev": {
+        "fakerphp/faker": "^1.23",
+        "phpunit/phpunit": "^11.0",
+        "mockery/mockery": "^1.6"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "post-autoload-dump": [
+            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php artisan package:discover --ansi"
+        ],
+        "test": "@php artisan test"
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "allow-plugins": {
+            "php-http/discovery": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
